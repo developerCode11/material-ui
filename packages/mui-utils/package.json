@@ -26,13 +26,13 @@
     "url": "https://opencollective.com/mui"
   },
   "scripts": {
-    "build": "yarn build:legacy && yarn build:modern && yarn build:node && yarn build:stable && yarn build:copy-files && yarn build:types",
-    "build:legacy": "node ../../scripts/build legacy",
-    "build:modern": "node ../../scripts/build modern",
-    "build:node": "node ../../scripts/build node",
-    "build:stable": "node ../../scripts/build stable",
-    "build:copy-files": "node ../../scripts/copy-files.js",
-    "build:types": "node ../../scripts/buildTypes",
+    "build": "node init && yarn build:legacy && yarn build:modern && yarn build:node && yarn build:stable && yarn build:copy-files && yarn build:types",
+    "build:legacy": "node init && node ../../scripts/build legacy",
+    "build:modern": "node init && node ../../scripts/build modern",
+    "build:node": "node init && node ../../scripts/build node",
+    "build:stable": "node init && node ../../scripts/build stable",
+    "build:copy-files": "node init && node ../../scripts/copy-files.js",
+    "build:types": "node init && node ../../scripts/buildTypes",
     "prebuild": "rimraf build",
     "release": "yarn build && npm publish build",
     "test": "cd ../../ && cross-env NODE_ENV=test mocha 'packages/mui-utils/**/*.test.{js,ts,tsx}'",
@@ -45,7 +45,7 @@
     "@babel/runtime": "^7.16.3",
     "@types/prop-types": "^15.7.4",
     "@types/react-is": "^16.7.1 || ^17.0.0",
-    "prop-types": "^15.7.2",
+    "prop-types": "^15.8.0",
     "react-is": "^17.0.2"
   },
   "devDependencies": {
