@@ -15,7 +15,7 @@
   "scripts": {
     "test": "cd ../../ && cross-env NODE_ENV=test mocha 'packages/mui-codemod/**/*.test.js'",
     "prebuild": "rimraf build",
-    "build": "node ../../scripts/build node --out-dir ./build && cpy README.md build && cpy package.json build && cpy codemod.js build",
+    "build": "node init && node ../../scripts/build node --out-dir ./build && cpy README.md build && cpy package.json build && cpy codemod.js build",
     "release": "yarn build && npm publish"
   },
   "repository": {
@@ -30,9 +30,9 @@
     "url": "https://opencollective.com/mui"
   },
   "dependencies": {
-    "@babel/core": "^7.16.0",
-    "@babel/runtime": "^7.16.3",
-    "@babel/traverse": "^7.16.3",
+    "@babel/core": "^7.16.7",
+    "@babel/runtime": "^7.16.7",
+    "@babel/traverse": "^7.16.7",
     "jscodeshift": "^0.13.0",
     "jscodeshift-add-imports": "^1.0.10",
     "yargs": "^17.3.0"
